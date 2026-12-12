@@ -1,3 +1,4 @@
+/** @jsxImportSource hono/jsx/dom */
 import { useEffect, useState } from "hono/jsx";
 import { render } from "hono/jsx/dom";
 

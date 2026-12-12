@@ -2,7 +2,11 @@
   "extends": "../tsconfig-base.json",
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
-    "types": ["@cloudflare/workers-types", "vite/client"],
+    "types": [
+      "@cloudflare/workers-types",
+      "vite/client",
+      "@cloudflare/vitest-plugin/types"
+    ],
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx"
   }

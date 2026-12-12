@@ -1,0 +1,15 @@
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig({
+  worker: {
+    name: "everything-gps",
+    compatibilityDate: "2024-04-05",
+    entrypoint: "src/index.tsx",
+    env: {
+      DB: bindings.d1({
+        name: "everything-gps-database",
+        id: "<YOUR_DB_ID>",
+      }),
+    },
+  },
+});
