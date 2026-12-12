@@ -1,0 +1,23 @@
+import { bindings, defineConfig, triggers } from "cf/config";
+
+export default defineConfig({
+  worker: {
+    name: "everything-gps-scheduler",
+    compatibilityDate: "2024-04-05",
+    entrypoint: "src/index.ts",
+    triggers: [
+      // every Saturday at 9am JST (0am UTC)
+      triggers.scheduled({
+        schedule: "0 0 * * SAT",
+      }),
+    ],
+    env: {
+      SLACK_WEBHOOK_URL: bindings.secret(),
+      EVERYTHING_GPS_WEB_URL: bindings.text("<YOUR_WEB_URL>"),
+      DB: bindings.d1({
+        name: "everything-gps-database",
+        id: "<YOUR_DB_ID>",
+      }),
+    },
+  },
+});
