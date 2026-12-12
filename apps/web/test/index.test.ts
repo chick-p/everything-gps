@@ -11,7 +11,7 @@ describe("Call API", () => {
   });
 
   test("GET /api/locations", async () => {
-    const res = await exports.default.fetch("http://localhost/api/locations");
+    const res = await exports.default!.fetch("http://localhost/api/locations");
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data).toMatchObject([
