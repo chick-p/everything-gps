@@ -1,32 +1,22 @@
-import build from "@hono/vite-cloudflare-pages";
-import devServer from "@hono/vite-dev-server";
-import adapter from "@hono/vite-dev-server/cloudflare";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "vite";
 
-export default defineConfig(({ mode }) => {
-  if (mode === "client") {
-    return {
-      esbuild: {
-        jsxImportSource: "hono/jsx/dom",
-      },
+export default defineConfig({
+  plugins: [cloudflare()],
+  build: {
+    minify: true,
+  },
+  environments: {
+    client: {
       build: {
         rollupOptions: {
           input: "./src/client.tsx",
           output: {
+            // src/index.tsx loads the client bundle from this fixed path in production
             entryFileNames: "static/client.js",
           },
         },
       },
-    };
-  } else {
-    return {
-      plugins: [
-        build(),
-        devServer({
-          adapter,
-          entry: "src/index.tsx",
-        }),
-      ],
-    };
-  }
+    },
+  },
 });
