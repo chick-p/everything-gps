@@ -1,0 +1,18 @@
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig({
+  worker: {
+    name: "everything-gps-shortcut",
+    compatibilityDate: "2024-04-05",
+    entrypoint: "src/index.ts",
+    env: {
+      SHORTCUT_URL: bindings.text(
+        "https://www.icloud.com/shortcuts/88e824c09aec4e0499c7c2552f70bfc0",
+      ),
+      DB: bindings.d1({
+        name: "everything-gps-database",
+        id: "<YOUR_DB_ID>",
+      }),
+    },
+  },
+});
