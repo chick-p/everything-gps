@@ -18,4 +18,13 @@ describe("Call API", () => {
       { id: 1, name: "Himeji Castle", lat: "34.8394324", lng: "134.693894" },
     ]);
   });
+
+  test("DELETE /api/locations/:id", async () => {
+    const res = await exports.default!.fetch(
+      "http://localhost/api/locations/1",
+      { method: "DELETE" },
+    );
+    expect(res.status).toBe(204);
+    expect(await res.text()).toBe("");
+  });
 });

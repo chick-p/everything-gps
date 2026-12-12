@@ -37,7 +37,7 @@ app.delete(
     const db = drizzle(c.env.DB);
     try {
       await db.delete(locations).where(eq(locations.id, Number(id)));
-      return c.json({ message: `Success to delete (id:${id})` }, 204);
+      return c.body(null, 204);
     } catch (e) {
       if (e instanceof Error) {
         console.error(e.message);
