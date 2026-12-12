@@ -42,7 +42,9 @@
    pnpm run dev
 
    # Run the scheduled handler
-   curl "http://localhost:5173/cdn-cgi/handler/scheduled"
+   curl -X POST "http://localhost:5173/cdn-cgi/local/explorer/api/local/scheduled?worker=everything-gps-scheduler" \
+     -H "Content-Type: application/json" \
+     -d '{"cron":"0 0 * * SAT"}'
    ```
 
 ## Deploy
