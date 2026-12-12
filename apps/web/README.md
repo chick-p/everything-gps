@@ -8,33 +8,47 @@ Install dependencies:
 pnpm install
 ```
 
+Copy `cloudflare.config.ts.sample` to `cloudflare.config.ts` and replace `<YOUR_DB_ID>` with the ID of the D1 database.
+`cf d1` commands accept only a UUID, so use any random UUID if you only work locally.
+
 Setup D1:
 
 ```shell
 # Create database
-npx wrangler d1 create everyting-gps-database
+pnpm exec cf d1 create --name everything-gps-database
 
 # Create migration files
-npx drizzle-kit generate
+pnpm exec drizzle-kit generate
 
 # Run migration
-npx wrangler d1 migrations apply everything-gps-database --local
+pnpm exec cf d1 migrations apply <YOUR_DB_ID> --local --dir drizzle/migrations
 
 # Add dummy data
-npx wrangler d1 execute everything-gps-database \
-  --command="INSERT INTO Locations (name, lat, lng) VALUES ('Himeji Castle', '34.8394324', '134.693894'), ('Matsuyama Castle', '36.2386483', '137.9688873')" \
-  --local
+pnpm exec cf d1 raw <YOUR_DB_ID> --local \
+  --sql="INSERT INTO Locations (name, lat, lng) VALUES ('Himeji Castle', '34.8394324', '134.693894'), ('Matsuyama Castle', '36.2386483', '137.9688873')"
+```
+
+Start the dev server:
+
+```shell
+pnpm run dev
+```
+
+Run tests:
+
+```shell
+pnpm test
 ```
 
 ## Deploy
 
-Create a new DB
+Apply migrations to the remote DB:
 
 ```shell
-npx wrangler d1 migrations apply everything-gps-database --remote
+pnpm exec cf d1 migrations apply <YOUR_DB_ID> --dir drizzle/migrations
 ```
 
-Deploy app to Cloudflare Pages:
+Deploy app to Cloudflare Workers:
 
 ```shell
 pnpm run deploy
