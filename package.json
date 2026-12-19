@@ -7,10 +7,10 @@
   "scripts": {
     "lint": "run-p -l lint:*",
     "lint:prettier": "prettier --check .",
-    "lint:eslint": "eslint \"apps/**/*.{ts,tsx}\"",
+    "lint:oxlint": "oxlint",
     "fix": "run-s fix:*",
     "fix:prettier": "prettier -w .",
-    "fix:eslint": "pnpm run lint:eslint --fix",
+    "fix:oxlint": "pnpm run lint:oxlint --fix",
     "typecheck": "pnpm -r run typecheck",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -22,14 +22,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "cf": "1.1.0",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
     "npm-run-all2": "^9.1.0",
+    "oxlint": "^1.98.0",
     "prettier": "^3.10.3",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript": "~6.0.3"
   },
   "keywords": [],
   "author": "chick-p",

@@ -15,14 +15,10 @@ updates:
     cooldown:
       default-days: 3
     groups:
-      eslint:
+      lint:
         patterns:
-          - "@eslint/*"
-          - "eslint"
+          - "oxlint"
           - "prettier"
-          - "eslint-config-*"
-          - "eslint-plugin-*"
-          - "typescript-eslint"
       hono:
         patterns:
           - "hono"
