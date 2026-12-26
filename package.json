@@ -1,7 +1,7 @@
 {
   "name": "everything-gps",
   "description": "Everything to gps",
-  "packageManager": "pnpm@11.9.0",
+  "packageManager": "pnpm@11.29.1",
   "private": true,
   "type": "module",
   "scripts": {
